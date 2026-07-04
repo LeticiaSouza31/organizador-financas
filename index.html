@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Contas Mensais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>📊 Finanças Coletivas</h1>
+        <!-- Controle de Usuário e Mês -->
+        <div class="controles-topo">
+            <select id="select-usuario" onchange="mudarUsuario()"></select>
+            <input type="text" id="novo-usuario" placeholder="Novo usuário">
+            <button onclick="criarUsuario()">➕ Criar</button>
+            
+            <select id="select-mes" onchange="atualizarInterface()">
+                <option value="Janeiro">Janeiro</option>
+                <option value="Fevereiro">Fevereiro</option>
+                <option value="Março">Março</option>
+                <option value="Abril">Abril</option>
+                <option value="Maio">Maio</option>
+                <option value="Junho">Junho</option>
+                <option value="Julho">Julho</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Setembro">Setembro</option>
+                <option value="Outubro">Outubro</option>
+                <option value="Novembro">Novembro</option>
+                <option value="Dezembro">Dezembro</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Resumo Financeiro -->
+        <section class="resumo">
+            <div class="card total">
+                <h3>Total do Mês</h3>
+                <p id="total-mes">R$ 0,00</p>
+            </div>
+            <div class="card pagas">
+                <h3>Pagas</h3>
+                <p id="total-pagas">R$ 0,00</p>
+            </div>
+            <div class="card pendentes">
+                <h3>Pendentes</h3>
+                <p id="total-pendentes">R$ 0,00</p>
+            </div>
+        </section>
+
+        <!-- Formulário para Adicionar Conta -->
+        <section class="formulario">
+            <h2>Nova Conta</h2>
+            <div class="campos">
+                <input type="text" id="nome-conta" placeholder="Ex: Luz, Aluguel">
+                <input type="number" id="valor-conta" placeholder="Valor (R$)" step="0.01">
+                <input type="date" id="vencimento-conta">
+                <button onclick="adicionarConta()">Adicionar</button>
+            </div>
+        </section>
+
+        <!-- Tabela de Contas -->
+        <section class="lista-contas">
+            <h2>Contas de <span id="nome-usuario-titulo"></span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Descrição</th>
+                        <th>Vencimento</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-contas">
+                    <!-- Inserido dinamicamente via JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
